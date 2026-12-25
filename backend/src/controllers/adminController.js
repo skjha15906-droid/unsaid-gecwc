@@ -20,16 +20,21 @@ function cookieOptions() {
 
 async function login(req, res, next) {
   try {
-    const { email, password } = req.validatedBody;
-    const admin = await Admin.findOne({ email: email.toLowerCase().trim() }).select('+passwordHash');
+    const identifier = (req.validatedBody.username || req.validatedBody.email || '')
+      .toLowerCase()
+      .trim();
+    const { password } = req.validatedBody;
+    const admin = await Admin.findOne({
+      $or: [{ username: identifier }, { email: identifier }],
+    }).select('+passwordHash');
 
     if (!admin) {
-      return res.status(401).json({ message: 'Invalid email or password.' });
+      return res.status(401).json({ message: 'Invalid username or password.' });
     }
 
     const isMatch = await bcrypt.compare(password, admin.passwordHash);
     if (!isMatch) {
-      return res.status(401).json({ message: 'Invalid email or password.' });
+      return res.status(401).json({ message: 'Invalid username or password.' });
     }
 
     admin.lastLoginAt = new Date();
@@ -45,6 +50,7 @@ async function login(req, res, next) {
     res.json({
       admin: {
         name: admin.name,
+        username: admin.username,
         email: admin.email,
         role: admin.role,
       },

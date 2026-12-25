@@ -10,7 +10,7 @@ async function requireAdmin(req, res, next) {
     }
 
     const decoded = jwt.verify(token, env.jwtSecret);
-    const admin = await Admin.findById(decoded.sub).select('email name role');
+    const admin = await Admin.findById(decoded.sub).select('username email name role');
     if (!admin) {
       return res.status(401).json({ message: 'Invalid or expired session.' });
     }

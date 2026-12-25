@@ -5,7 +5,7 @@ import { adminService } from '../services/api';
 
 export default function AdminLoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
@@ -15,7 +15,7 @@ export default function AdminLoginPage() {
     setError('');
     setSubmitting(true);
     try {
-      await adminService.login({ email: email.trim(), password });
+      await adminService.login({ username: username.trim(), password });
       navigate('/admin', { replace: true });
     } catch (err) {
       setError(err.response?.data?.message || 'Invalid credentials.');
@@ -48,18 +48,21 @@ export default function AdminLoginPage() {
 
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
-              <label htmlFor="admin-email" className="block text-sm font-medium text-zinc-300">
-                Email
+              <label htmlFor="admin-username" className="block text-sm font-medium text-zinc-300">
+                Username
               </label>
               <input
-                id="admin-email"
-                name="email"
-                type="email"
+                id="admin-username"
+                name="username"
+                type="text"
                 autoComplete="username"
+                autocorrect="off"
+                autoCapitalize="none"
+                spellCheck="false"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="moderator@gecwc.ac.in"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                placeholder="Enter moderator username"
                 className="mt-1.5 w-full rounded-xl border border-white/10 bg-[#0b0813] px-4 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:border-purple-500 focus:outline-none"
               />
             </div>

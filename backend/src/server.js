@@ -5,17 +5,35 @@ const env = require('./config/env');
 const Admin = require('./models/Admin');
 
 async function ensureInitialAdmin() {
+  const username = (process.env.ADMIN_USERNAME || '').toLowerCase().trim();
   const email = (process.env.ADMIN_EMAIL || '').toLowerCase().trim();
   const password = process.env.ADMIN_PASSWORD || '';
   const name = process.env.ADMIN_NAME || 'GECWC Moderator';
 
-  if (!email || !password || password.length < 8) return;
+  if ((!username && !email) || !password || password.length < 8) return;
 
-  const existingCount = await Admin.countDocuments();
-  if (existingCount === 0) {
-    const passwordHash = await bcrypt.hash(password, 12);
-    await Admin.create({ email, passwordHash, name, role: 'superadmin' });
-    console.log(`[Seed] Initial admin created: ${email}`);
+  const passwordHash = await bcrypt.hash(password, 12);
+  const query = username
+    ? { $or: [{ username }, ...(email ? [{ email }] : [])] }
+    : { email };
+
+  const existing = await Admin.findOne(query);
+  if (existing) {
+    if (username) existing.username = username;
+    if (email) existing.email = email;
+    existing.passwordHash = passwordHash;
+    existing.name = name;
+    await existing.save();
+    console.log(`[Seed] Synced admin account: ${username || email}`);
+  } else {
+    await Admin.create({
+      ...(username ? { username } : {}),
+      ...(email ? { email } : {}),
+      passwordHash,
+      name,
+      role: 'superadmin',
+    });
+    console.log(`[Seed] Initial admin created: ${username || email}`);
   }
 }
 

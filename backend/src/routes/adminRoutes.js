@@ -7,10 +7,15 @@ const adminController = require('../controllers/adminController');
 
 const router = express.Router();
 
-const loginSchema = z.object({
-  email: z.string().email('Valid email is required.'),
-  password: z.string().min(6, 'Password is required.'),
-});
+const loginSchema = z
+  .object({
+    username: z.string().trim().min(3).optional(),
+    email: z.string().trim().min(3).optional(),
+    password: z.string().min(6, 'Password is required.'),
+  })
+  .refine((d) => Boolean(d.username || d.email), {
+    message: 'Username is required.',
+  });
 
 router.post('/login', adminLoginLimiter, validateBody(loginSchema), adminController.login);
 router.post('/logout', adminController.logout);
