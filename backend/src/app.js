@@ -72,7 +72,11 @@ app.use((req, res, next) => {
 // Global API rate limiter
 app.use('/api', apiLimiter);
 
-// Health check
+// Health check & root info
+app.get('/', (_req, res) => {
+  res.json({ status: 'ok', service: 'UNSAID - GECWC API', health: '/api/health' });
+});
+
 app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok', service: 'UNSAID - GECWC API' });
 });
