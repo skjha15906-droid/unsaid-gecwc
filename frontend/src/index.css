@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #07050c;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(139, 92, 246, 0.18), transparent),
+      radial-gradient(ellipse 50% 40% at 85% 20%, rgba(236, 72, 153, 0.1), transparent);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Prevent background page scroll when native modal dialog is open */
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[#120d1d]/80 backdrop-blur-xl border border-purple-500/15 rounded-2xl transition-all duration-300;
+  }
+
+  .glass-card-hover {
+    @apply glass-card hover:border-purple-400/35 hover:bg-[#171126]/90 hover:shadow-glow;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-purple-400 via-fuchsia-400 to-pink-400 bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-medium text-white
+      bg-gradient-to-r from-purple-600 via-fuchsia-600 to-pink-600
+      hover:from-purple-500 hover:via-fuchsia-500 hover:to-pink-500
+      active:scale-[0.98] transition-all duration-200 shadow-lg shadow-purple-900/30
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-zinc-200
+      bg-white/5 border border-white/10 hover:bg-white/10 hover:border-purple-400/30
+      active:scale-[0.98] transition-all duration-200
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+}
+
+/* Native dialog backdrop & subtle entrance */
+dialog.unsaid-dialog::backdrop {
+  background: rgba(5, 3, 10, 0.78);
+  backdrop-filter: blur(8px);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07050c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(236, 72, 153, 0.45);
+}
