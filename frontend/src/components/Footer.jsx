@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Sparkles, Mail, Shield } from 'lucide-react';
+import { Sparkles, Shield } from 'lucide-react';
 
 export default function Footer() {
   return (
@@ -45,7 +45,7 @@ export default function Footer() {
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wider text-zinc-300">
-              Legal &amp; Contact
+              Legal
             </h3>
             <ul className="mt-3 space-y-2 text-sm text-zinc-400">
               <li>
@@ -57,10 +57,6 @@ export default function Footer() {
                 <Link to="/terms" className="transition-colors hover:text-purple-300">
                   Terms of Use
                 </Link>
-              </li>
-              <li className="flex items-center gap-1.5 text-zinc-400">
-                <Mail className="h-3.5 w-3.5 text-purple-400" aria-hidden="true" />
-                <span>moderation@unsaid-gecwc.campus</span>
               </li>
             </ul>
           </div>
