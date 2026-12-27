@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">UNSAID GECWC</string>
+    <string name="title_activity_main">UNSAID GECWC</string>
+    <string name="package_name">com.gecwc.unsaid</string>
+    <string name="custom_url_scheme">com.gecwc.unsaid</string>
+</resources>

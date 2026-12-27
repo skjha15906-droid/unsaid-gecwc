@@ -23,11 +23,17 @@ app.use(
   })
 );
 
+const MOBILE_APP_ORIGINS = ['https://localhost', 'capacitor://localhost', 'http://localhost'];
+
+function isAllowedOrigin(origin) {
+  return !origin || env.clientUrls.includes(origin) || MOBILE_APP_ORIGINS.includes(origin);
+}
+
 // Strict CORS configuration
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || env.clientUrls.includes(origin)) {
+      if (isAllowedOrigin(origin)) {
         return callback(null, true);
       }
       return callback(new Error('Not allowed by CORS'));
@@ -62,7 +68,7 @@ app.use((req, _res, next) => {
 app.use((req, res, next) => {
   if (['POST', 'PUT', 'PATCH', 'DELETE'].includes(req.method)) {
     const origin = req.headers.origin;
-    if (origin && !env.clientUrls.includes(origin)) {
+    if (origin && !isAllowedOrigin(origin)) {
       return res.status(403).json({ message: 'Forbidden origin.' });
     }
   }
