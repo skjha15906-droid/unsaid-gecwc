@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, PenLine, Sparkles, ShieldCheck } from 'lucide-react';
+import { Menu, X, PenLine, ShieldCheck } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 const navLinks = [
   { to: '/', label: 'Home' },
@@ -15,8 +16,8 @@ export default function Navbar() {
     <header className="sticky top-0 z-40 border-b border-purple-500/15 bg-[#07050c]/80 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
         <Link to="/" className="group flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 via-fuchsia-600 to-pink-600 shadow-lg shadow-purple-900/40 transition-transform duration-200 group-hover:scale-105">
-            <Sparkles className="h-4 w-4 text-white" aria-hidden="true" />
+          <div className="transition-transform duration-200 group-hover:scale-105">
+            <BrandLogo size="md" />
           </div>
           <div className="leading-tight">
             <span className="font-display text-lg font-bold tracking-tight text-white">

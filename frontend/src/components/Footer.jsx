@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Sparkles, Shield } from 'lucide-react';
+import { Shield } from 'lucide-react';
+import BrandLogo from './BrandLogo';
 
 export default function Footer() {
   return (
@@ -8,9 +9,7 @@ export default function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-purple-600 to-pink-600">
-                <Sparkles className="h-4 w-4 text-white" aria-hidden="true" />
-              </div>
+              <BrandLogo size="sm" />
               <span className="font-display text-lg font-bold text-white">UNSAID – GECWC</span>
             </div>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-400">
