@@ -3,6 +3,7 @@
   "appName": "UNSAID GECWC",
   "webDir": "dist",
   "server": {
+    "url": "https://unsaid-gecwc-web.onrender.com",
     "androidScheme": "https"
   }
 }
